@@ -85,6 +85,41 @@ dsh plugin --profile web add 66rapper/dsh-model-auto-enricher
 
 ---
 
+## ⚠️ 如何安全停用本插件（重要，会踩坑）
+
+**不要用 DSH 插件市场（dshmarket）面板上的开关停用本插件。**
+
+那个开关会同时做两件事：把包从 `package.json` 的 `dsh.profile.bundles` 移除，**又**往 `cordis.patch.yml` 写一条 `disabled: true`。可 patch 层是叠加在 bundle 展开结果之上的 —— bundle 一旦移除，它 `insert` 出来的行就不复存在，那条 `disabled` 就成了指向空气的悬空指令：
+
+```
+dsh-model-auto-enricher: no loader entry matched
+```
+
+配置重载会就此中断，**整个 DSH 界面卡死，通常只能强制重启**。
+
+> 这不是本插件独有的问题。同一份日志里，`@michengai/dsh-codex-ui`、`dsh-free-models-hub`、`dsh-our-free-model`、`dsh-agency-agents` 都留下过同样的 `no loader entry matched` 记录 —— 凡是走 `dsh.profile.bundles` 引入的插件，在市场面板停用都可能踩到。
+
+### ✅ 推荐：点插件自带的按钮
+
+打开「设置 → 模型补齐助手」，点卡片最下方的 **「⏸ 安全停用本插件」**（需连点两次确认，防误触）。
+
+它**只**写 `cordis.patch.yml` 的 `disabled` 行、**保留 `dsh.profile.bundles`**，所以 override 永远有匹配目标，全程不产生悬空指令。已实测：停用后宿主进程零重启，市场日志零新增报错。
+
+### ✅ 备用：手动改配置
+
+在 `cordis.patch.yml` 末尾加两行，**同时不要动 `package.json` 的 `dsh.profile.bundles`**：
+
+```yaml
+- id: dsh-model-auto-enricher
+  disabled: true
+```
+
+### 恢复启用
+
+删掉上面那两行（或把 `disabled` 改成 `false`），保存后 `dsh-hmr` 自动热加载，无需重启。
+
+---
+
 ## 📄 开源协议
 
 [MIT License](./LICENSE)
