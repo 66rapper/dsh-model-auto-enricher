@@ -1,6 +1,6 @@
 {
   "name": "dsh-model-auto-enricher",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "DSH 模型补齐助手：彻底解决在 DSH 添加新模型渠道后，还要把几十个模型一个个手动点开调上下文、勾多模态发图、配思考强度档位（low/high/max）的繁琐痛点；支持新加模型保存即自动补齐与一键批量补齐，写前自动时间戳备份。Model channel auto-enricher for DeepSeek Harness — eliminates manually configuring context windows, image input and reasoning effort tiers model by model.",
   "license": "MIT",
   "repository": {
